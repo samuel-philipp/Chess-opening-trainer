@@ -1,0 +1,3 @@
+{ "name": "opening-trainer", "private": true, "license": "GPL-3.0-or-later",
+  "scripts": { "build": "node tools/version.js", "icons": "node tools/icons.js", "test": "node tools/test.js", "start": "npx http-server docs -c-1" },
+  "devDependencies": { "playwright": "^1.63.0" } }
