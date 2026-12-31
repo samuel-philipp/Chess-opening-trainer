@@ -12,7 +12,7 @@ Progress stays on the phone. Use Progress > Save backup before deleting the app.
 
 ## Develop
 
-The site is the plain `docs/` folder, served by GitHub Pages.
+The site is the plain `docs/` folder. GitHub Pages serves a copy of it from the `gh-pages` branch, which `npm run deploy` updates.
 
 - `npm start` serves it locally.
 - `npm run build` stamps `docs/sw.js` with a new version. Run it after every change, or installed apps won't update.
