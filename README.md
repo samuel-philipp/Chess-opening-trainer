@@ -4,7 +4,7 @@ A chess opening trainer for the iPhone Home Screen. 56 lines (35 variations, 21 
 
 ## Install on iPhone
 
-1. Open the site in Safari.
+1. Open [samuel-philipp.github.io/Chess-opening-trainer](https://samuel-philipp.github.io/Chess-opening-trainer/) in Safari.
 2. Tap Share, then **Add to Home Screen**. If you see **Open as Web App**, keep it on.
 3. Open the new icon once while online. Progress > On this device says when it is ready offline.
 
