@@ -48,16 +48,16 @@ srv.listen(0, async () => {
 
   // review session, seeded progress
   const seeded = { lines: Object.fromEntries(lines.map((l, i) => [l.id, { n: 3, s: i % 5, t: 1, due: i < 2 ? 1 : 9e15 }])), days: {}, level: '1' };
-  const r = await open({ colorScheme: 'dark' }); await r.evaluate(d => localStorage.setItem('opening-trainer-v1', JSON.stringify(d)), seeded); await r.reload(); await r.waitForSelector('.today');
-  check('home offers the due lines', /2 lines to review/.test(await r.textContent('.today'))); await snap(r, '8-home-dark');
-  await r.tap('text=Start review'); check('review starts', /1 of 2/.test(await r.textContent('#lsub'))); await r.waitForTimeout(500); await snap(r, '9-review-dark');
+  const r = await open({ colorScheme: 'dark' }); await r.evaluate(d => localStorage.setItem('opening-trainer-v1', JSON.stringify(d)), seeded); await r.reload(); await r.waitForSelector('.card');
+  check('home offers the due lines', /2 lines to review/.test(await r.textContent('#screen'))); await snap(r, '8-home-dark');
+  await r.tap('text=lines to review'); check('review starts', /1 of 2/.test(await r.textContent('#lsub'))); await r.waitForTimeout(500); await snap(r, '9-review-dark');
   await at(r, '#/progress'); const dl = r.waitForEvent('download'); await r.evaluate(() => navigator.canShare = undefined); await r.tap('text=Save backup'); const bak = await (await dl).path();
   await r.evaluate(() => localStorage.clear()); await r.reload(); await r.waitForSelector('h1'); await r.setInputFiles('input[type=file]', bak); await r.waitForSelector('text=Progress restored');
   check('backup restores progress', !/^0/.test(await r.textContent('.stats b'))); await snap(r, '10-progress-dark');
 
   // offline: wait for the service worker, cut the network, relaunch, play the engine
   await p.waitForFunction(() => /Ready/.test(document.querySelector('#offline')?.textContent), null, { timeout: 30000 });
-  await p.context().setOffline(true); srv.close(); srv.closeAllConnections(); await p.goto(U); await p.waitForSelector('.today');
+  await p.context().setOffline(true); srv.close(); srv.closeAllConnections(); await p.goto(U); await p.waitForSelector('.card');
   check('app relaunches offline', true); check('font is available offline', await p.evaluate(async () => (await document.fonts.load('16px Geist')).length > 0));
   await p.tap('#tabbar button:has-text("Play")'); await snap(p, '11-play'); await p.tap('text=Start game');
   await p.waitForFunction(() => /Follow the plans/.test(document.querySelector('#fb')?.textContent), null, { timeout: 30000 }); await p.waitForFunction(() => document.querySelector('#turn').textContent == 'Your move');

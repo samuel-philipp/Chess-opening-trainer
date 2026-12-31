@@ -52,21 +52,16 @@ const meter = (v, max) => { const m = el('div', { className: 'meter' }, el('i'))
 
 // ---- Learn tab
 function homeScreen() {
-  const due = progress.due(), fresh = progress.fresh().sort((a, b) => (a.type != 'line') - (b.type != 'line') || b.freq - a.freq);
-  let today;
-  if (due.length) today = el('section', { className: 'today' }, el('p', { textContent: 'Today' }), el('h2', { textContent: `${plural(due.length, 'line')} to review` }),
-    el('p', { textContent: 'Play them from memory before you forget them.' }), btn('Start review', () => go('#/review'), 'light'));
-  else if (fresh.length) today = el('section', { className: 'today' }, el('p', { textContent: fresh.length == LINES.length ? 'Start here' : 'Next new line' }), el('h2', { textContent: fresh[0].op.name }),
-    el('p', { textContent: fresh[0].name }), btn('Learn this line', () => go(`#/l/${fresh[0].id}/learn`), 'light'));
-  else today = el('section', { className: 'today' }, el('p', { textContent: 'Today' }), el('h2', { textContent: 'All caught up' }),
-    el('p', { textContent: 'Nothing is due. Test yourself with a mix.' }), btn('Mixed practice', () => go('#/mix/all'), 'light'));
-  show('Learn', el('h1', { textContent: 'Openings' }), installHint(), today,
+  const due = progress.due().length;
+  const row = (i, title, text, hash) => el('button', { type: 'button', className: 'rowbtn', onclick: () => go(hash) }, icon(i), el('div', {}, el('b', { textContent: title }), el('span', { textContent: text })), icon('next'));
+  show('Learn', el('h1', { textContent: 'Openings' }), installHint(),
     el('ul', { className: 'cards' }, OPS.map(o => {
       const ls = linesOf(o), n = progress.mastered(ls), v = ls.filter(l => l.type == 'line').length;
       return el('li', {}, el('button', { type: 'button', className: 'card', onclick: () => go('#/o/' + o.id) }, raw(mini(parse(o.start).at(-1).after, o.side)),
         el('div', {}, el('b', { textContent: o.name }), el('span', { textContent: `${o.side == 'w' ? 'White' : 'Black'} · ${v} variations · ${ls.length - v} traps` }), meter(n, ls.length), el('span', { textContent: `${n} of ${ls.length} mastered` }))));
     })),
-    el('button', { type: 'button', className: 'rowbtn', onclick: () => go('#/mix/all') }, icon('shuffle'), el('div', {}, el('b', { textContent: 'Mix all openings' }), el('span', { textContent: 'Recognise the variation yourself' })), icon('next')));
+    due > 0 && row('restart', `${plural(due, 'line')} to review`, 'Play them from memory before you forget them', '#/review'),
+    row('shuffle', 'Mix all openings', 'Recognise the variation yourself', '#/mix/all'));
 }
 let section = 'line';
 function openingScreen(o) {

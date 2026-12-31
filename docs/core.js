@@ -84,7 +84,6 @@ export const progress = {
   isDue: l => !!store.lines[l.id] && store.lines[l.id].due <= Date.now(),
   due: () => LINES.filter(progress.isDue).sort((a, b) => store.lines[a.id].due - store.lines[b.id].due),
   mastered: ls => ls.filter(l => progress.stage(l) >= 3).length,
-  fresh: () => LINES.filter(l => !store.lines[l.id]),
   day: d => store.days[dayKey(d)] || 0,
   streak() {
     const d = new Date(); let n = 0;

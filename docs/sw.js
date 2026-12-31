@@ -1,5 +1,5 @@
 // Offline copy of the whole app. VERSION is written by `npm run build`, from the file contents.
-const VERSION = 'b68baf1370';
+const VERSION = '5fc537c4b4';
 const APP = 'app-' + VERSION, ENGINE = 'engine-17.1';
 const APP_FILES = ['./', 'style.css', 'app.js', 'core.js', 'board.js', 'engine.js', 'chess.js', 'openings.js', 'evals.js', 'manifest.webmanifest', 'fonts/geist.woff2', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 const ENGINE_FILES = ['engine/stockfish.js', 'engine/stockfish.wasm'];
